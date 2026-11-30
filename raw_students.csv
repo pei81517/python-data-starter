@@ -1,0 +1,11 @@
+student_id,name,study_hours,exam_score
+S001,  alice chen ,12.5,88
+S002,BOB SMITH,8.0,N/A
+S003,charlie_w,-4.0,74
+S001,Alice Chen,12.5,88
+S004,Diana Prince,,92
+S005,evan li,15.0,145
+S006,fiona_g,10.5,81
+S007,  George   Kim,6.5,67
+S008,hannah_z,14.0,-12
+S009,Ian Wright,11.0,85
