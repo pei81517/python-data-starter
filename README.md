@@ -50,3 +50,9 @@ A time-series anomaly detection script that flags sudden environmental pollution
 A stochastic financial forecasting model that runs 5,000 randomized 12-month savings timelines to quantify the probability of hitting a target savings goal under spending volatility.
 * **Gaussian Expense Modeling:** Samples monthly expenditures from a normal distribution (`random.gauss`) with a minimum spending floor (`max(250, ...)`).
 * **Percentile Risk Analysis:** Sorts simulated outcomes to extract `P10` (worst-case), `P50` (median), and `P90` (best-case) ending balances alongside overall goal-completion probability.
+
+### Automated CSV Data Cleaner & Validator (`data_pipeline.py`)
+An end-to-end Extract, Transform, Load (ETL) pipeline that ingests a corrupted student dataset (`raw_students.csv`), resolves anomalies via two-pass statistical cleaning, and exports a validated dataset (`cleaned_students.csv`) with a full audit trail.
+* **Schema & Range Validation:** Filters out duplicate records (`seen_ids`), standardizes inconsistent name formatting/underscores, and flags out-of-bounds numerical entries (`study_hours` outside `0–40`, `exam_score` outside `0–100`, and `"N/A"` strings).
+* **Two-Pass Median Imputation:** Computes column medians (`statistics.median`) strictly from verified records during Pass 1 before imputing missing or corrupted cells in Pass 2 so extreme outliers never skew replacement values.
+* **Audit Logging:** Logs every dropped duplicate and imputed field by row number and student ID for full data traceability.
