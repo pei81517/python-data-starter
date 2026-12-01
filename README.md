@@ -56,3 +56,8 @@ An end-to-end Extract, Transform, Load (ETL) pipeline that ingests a corrupted s
 * **Schema & Range Validation:** Filters out duplicate records (`seen_ids`), standardizes inconsistent name formatting/underscores, and flags out-of-bounds numerical entries (`study_hours` outside `0–40`, `exam_score` outside `0–100`, and `"N/A"` strings).
 * **Two-Pass Median Imputation:** Computes column medians (`statistics.median`) strictly from verified records during Pass 1 before imputing missing or corrupted cells in Pass 2 so extreme outliers never skew replacement values.
 * **Audit Logging:** Logs every dropped duplicate and imputed field by row number and student ID for full data traceability.
+
+### K-Means Customer Segmentation (`customer_segmentation.py`)
+An unsupervised machine learning implementation built from scratch in pure Python (`math` and `random`) to discover behavioral customer segments across annual income and spending scores.
+* **Scratch-Built Iterative Clustering:** Initializes $K=3$ centroids, assigns points via Euclidean distance ($\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$), and updates cluster means iteratively until full centroid convergence.
+* **Cluster Visualization (`customer_clusters.png`):** Exports a color-coded `matplotlib` scatter plot mapping all three customer segments alongside their converged centroid markers.
